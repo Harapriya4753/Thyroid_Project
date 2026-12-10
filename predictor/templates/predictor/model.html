@@ -1,0 +1,19 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+<h1>Model performance</h1>
+<div class="stats">
+  <div class="card stat"><b>{{ metrics.accuracy|floatformat:3 }}</b><span>Test accuracy</span></div>
+  <div class="card stat"><b>{{ metrics.train_rows }}</b><span>Training rows</span></div>
+  <div class="card stat"><b>{{ metrics.test_rows }}</b><span>Test rows</span></div>
+</div>
+<div class="card">
+  <h3>Classification report (Decision Tree, 80/20 split, random_state=42)</h3>
+  <table>
+    <tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr>
+    {% for r in classes %}
+    <tr><td>{{ r.name }}</td><td>{{ r.precision|floatformat:2 }}</td><td>{{ r.recall|floatformat:2 }}</td><td>{{ r.f1|floatformat:2 }}</td><td>{{ r.support|floatformat:0 }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="note">Retrain with <code>python manage.py train_model</code>.</p>
+</div>
+{% endblock %}

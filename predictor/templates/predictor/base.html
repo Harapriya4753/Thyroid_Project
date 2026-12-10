@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Thyroid Cancer Response Predictor{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'predictor/style.css' %}">
+</head>
+<body>
+<nav>
+  <span class="brand">Thyroid Analysis</span>
+  <a href="{% url 'predictor:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}on{% endif %}">Dashboard</a>
+  <a href="{% url 'predictor:predict' %}" class="{% if request.resolver_match.url_name == 'predict' %}on{% endif %}">Predict</a>
+  <a href="{% url 'predictor:model' %}" class="{% if request.resolver_match.url_name == 'model' %}on{% endif %}">Model</a>
+  <a href="{% url 'predictor:history' %}" class="{% if request.resolver_match.url_name == 'history' %}on{% endif %}">History</a>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

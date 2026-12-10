@@ -1,0 +1,18 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+<h1>Prediction</h1>
+<div class="card result">
+  <div class="muted">Predicted response</div>
+  <div class="label">{{ label }}</div>
+  {% widthratio confidence 1 100 as cpct %}
+  <div class="muted">Model confidence {{ cpct }}%</div>
+</div>
+<div class="card" style="margin-top:1rem">
+  <h3>Class probabilities</h3>
+  {% for name, p in probs.items %}
+  {% widthratio p 1 100 as pct %}
+  <div class="bar"><span>{{ name }}</span><span class="track"><span class="fill" style="display:block;width:{{ pct }}%"></span></span><span>{{ pct }}%</span></div>
+  {% endfor %}
+</div>
+<a class="btn" href="{% url 'predictor:predict' %}">New prediction</a>
+{% endblock %}

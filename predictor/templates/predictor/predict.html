@@ -1,0 +1,14 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+<h1>Predict treatment response</h1>
+<form method="post" class="card">
+  {% csrf_token %}
+  <div class="fields">
+    {% for f in form %}
+    <div>{{ f.label_tag }}{{ f }}{{ f.errors }}</div>
+    {% endfor %}
+  </div>
+  <button type="submit">Predict response</button>
+  <p class="note">Educational project built from a public dataset. Not a medical tool.</p>
+</form>
+{% endblock %}

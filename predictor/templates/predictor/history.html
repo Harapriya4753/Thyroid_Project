@@ -1,0 +1,14 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+<h1>Recent predictions</h1>
+<div class="card">
+{% if predictions %}
+<table>
+  <tr><th>When</th><th>Age</th><th>Risk</th><th>Stage</th><th>Predicted response</th><th>Confidence</th></tr>
+  {% for p in predictions %}
+  <tr><td>{{ p.created_at|date:"d M Y H:i" }}</td><td>{{ p.inputs.Age }}</td><td>{{ p.inputs.Risk }}</td><td>{{ p.inputs.Stage }}</td><td>{{ p.result }}</td>{% widthratio p.confidence 1 100 as pct %}<td>{{ pct }}%</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No predictions yet. <a href="{% url 'predictor:predict' %}">Make one</a>.</p>{% endif %}
+</div>
+{% endblock %}

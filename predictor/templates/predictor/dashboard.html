@@ -1,0 +1,41 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+<h1>Dataset overview</h1>
+<div class="stats">
+  <div class="card stat"><b>{{ stats.rows }}</b><span>Patients</span></div>
+  <div class="card stat"><b>{{ stats.age_min }}–{{ stats.age_max }}</b><span>Age range</span></div>
+  <div class="card stat"><b>{{ stats.recurred }}</b><span>Recurred cases</span></div>
+</div>
+<div class="grid">
+  <div class="card"><h3>Age distribution</h3><canvas id="c-Age"></canvas></div>
+  <div class="card"><h3>Gender</h3><canvas id="c-Gender"></canvas></div>
+  <div class="card"><h3>Smoking</h3><canvas id="c-Smoking"></canvas></div>
+  <div class="card"><h3>History of smoking</h3><canvas id="c-Hx Smoking"></canvas></div>
+  <div class="card"><h3>History of radiotherapy</h3><canvas id="c-Hx Radiothreapy"></canvas></div>
+  <div class="card"><h3>Thyroid function</h3><canvas id="c-Thyroid Function"></canvas></div>
+  <div class="card"><h3>Pathology</h3><canvas id="c-Pathology"></canvas></div>
+  <div class="card"><h3>Focality</h3><canvas id="c-Focality"></canvas></div>
+  <div class="card"><h3>Stage</h3><canvas id="c-Stage"></canvas></div>
+  <div class="card"><h3>Response to treatment</h3><canvas id="c-Response"></canvas></div>
+</div>
+{{ charts|json_script:"chart-data" }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const data = JSON.parse(document.getElementById('chart-data').textContent);
+const palette = ['#0f766e','#2563eb','#d97706','#7c3aed','#dc2626','#0891b2'];
+const pies = ['Thyroid Function','Response'];
+Object.entries(data).forEach(([key, d]) => {
+  const el = document.getElementById('c-' + key);
+  if (!el) return;
+  const pie = pies.includes(key);
+  new Chart(el, {
+    type: pie ? 'doughnut' : 'bar',
+    data: {labels: d.labels, datasets: [{data: d.values,
+      backgroundColor: pie ? palette : palette[0], borderRadius: pie ? 0 : 4}]},
+    options: {plugins: {legend: {display: pie, position: 'bottom'}}, maintainAspectRatio: false,
+              scales: pie ? {} : {y: {beginAtZero: true}}}
+  });
+});
+</script>
+<style>canvas{height:260px !important}</style>
+{% endblock %}

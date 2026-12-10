@@ -1,0 +1,44 @@
+{
+  "accuracy": 0.7662337662337663,
+  "report": {
+    "Biochemical Incomplete": {
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.5,
+      "support": 3.0
+    },
+    "Excellent": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8333333333333334,
+      "support": 48.0
+    },
+    "Indeterminate": {
+      "precision": 0.3333333333333333,
+      "recall": 0.3,
+      "f1-score": 0.3157894736842105,
+      "support": 10.0
+    },
+    "Structural Incomplete": {
+      "precision": 0.9333333333333333,
+      "recall": 0.875,
+      "f1-score": 0.9032258064516129,
+      "support": 16.0
+    },
+    "accuracy": 0.7662337662337663,
+    "macro avg": {
+      "precision": 0.625,
+      "recall": 0.66875,
+      "f1-score": 0.6380871533672893,
+      "support": 77.0
+    },
+    "weighted avg": {
+      "precision": 0.7722943722943724,
+      "recall": 0.7662337662337663,
+      "f1-score": 0.7676559433775053,
+      "support": 77.0
+    }
+  },
+  "train_rows": 306,
+  "test_rows": 77
+}
