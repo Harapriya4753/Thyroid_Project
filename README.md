@@ -10,7 +10,8 @@ python manage.py migrate
 python manage.py train_model      # optional: trains automatically on first prediction
 python manage.py runserver
 ```
-Open http://127.0.0.1:8000/
+Open live 
+(https://thyroid-project-1-3988.onrender.com/)
 
 ## Pages
 | URL | What it does |
